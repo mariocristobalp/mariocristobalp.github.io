@@ -13,13 +13,18 @@ box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:en
 :root[data-theme="dark"]{--paper:#120a1f;--ink:#f1ebfa;--muted:#b3a6c8;--line:#3a2b52}
 html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
 *{box-sizing:border-box}
+
 body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.65 "Source Serif 4",Georgia,serif}
 h1,h2,h3,.big{font-family:"Archivo Black","Arial Black",Impact,sans-serif;font-weight:400;line-height:1;margin:0}
 a{color:inherit}
 :focus-visible{outline:3px solid #ffd54a;outline-offset:3px}
 .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+
 /* hero */
-.hero{background:var(--purple);color:#fff;padding:20px 0 72px}
+.hero{background:url("WebsiteHeadlineRender.png") center/cover no-repeat var(--purple);color:#fff;padding:20px 0 16px}
+.hero .caption{font-size:14px;max-width:none;margin:56px 0 0;opacity:.9}
+@media (min-width:761px){.hero-grid>div{grid-column:2}}
+
 nav{display:flex;gap:22px;justify-content:flex-end;padding-bottom:56px;font-size:16px}
 nav a{text-decoration:none;border-bottom:2px solid transparent}
 nav a:hover{border-color:#fff}
@@ -31,6 +36,7 @@ h1{font-size:clamp(46px,9vw,104px);letter-spacing:-.02em}
 .creds ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
 .creds li{padding:22px 24px 22px 0;font-size:16px;line-height:1.4;border-left:3px solid var(--magenta);padding-left:16px;margin:18px 0}
 .creds b{display:block;font:400 24px/1.1 "Archivo Black","Arial Black",sans-serif;margin-bottom:4px}
+
 /* bands */
 .band{color:#fff;padding:72px 0}
 .band.p{background:var(--purple)}.band.n{background:var(--navy)}.band.g{background:var(--green)}.band.m{background:var(--magenta)}
@@ -50,6 +56,7 @@ h2{font-size:clamp(28px,4.4vw,46px);margin-bottom:18px;letter-spacing:-.01em}
 .flow li{counter-increment:s;padding:14px 12px 0 0;border-top:4px solid #fff;font-size:15px;line-height:1.35;position:relative}
 .flow li::before{content:counter(s);font:400 20px "Archivo Black",sans-serif;display:block;margin-bottom:4px}
 .flow b{display:block;font-size:17px}
+
 /* more */
 .more{padding:72px 0 40px}
 .more h2{margin-bottom:28px}
@@ -68,27 +75,21 @@ h2{font-size:clamp(28px,4.4vw,46px);margin-bottom:18px;letter-spacing:-.01em}
 footer{font-size:14px;opacity:.7;margin-top:48px}
 @media (max-width:760px){.hero-grid,.row{grid-template-columns:1fr;gap:28px}.dim{justify-self:start;max-width:260px}.flow{grid-template-columns:1fr 1fr;gap:18px 14px}.band{padding:56px 0}nav{justify-content:flex-start;padding-bottom:36px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+
 </style>
 </head>
 <body>
 <header class="hero">
  <div class="wrap">
-  <nav aria-label="Main"><a href="#work">Work</a><a href="#more">More projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
+  <nav aria-label="Main"><a href="#work">Engineering Experience</a><a href="#more">Side projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
   <div class="hero-grid">
-   <div>
-    <h1>Mario Cristobal-Pascual</h1>
-    <p>Mechanical engineer. I design parts, make them, then measure what I made.</p>
-   </div>
-   <svg class="dim" viewBox="0 0 300 260" role="img" aria-label="Engineering drawing of a rectangular part with a 57.74 plus or minus 0.05 millimetre dimension">
-    <g fill="none" stroke="#fff" stroke-width="2.5">
-     <path d="M40 70h220v110H40z"/><path d="M40 70l50-40h170l0 40M260 70l0 110"/>
-     <circle cx="150" cy="125" r="26"/><circle cx="150" cy="125" r="11"/>
-     <path d="M40 205v22M260 205v22M40 218h220" stroke-width="1.5"/><path d="M40 218l10-5v10zM260 218l-10-5v10z" fill="#fff"/>
-    </g>
-    <text x="150" y="250" fill="#fff" font-size="17" text-anchor="middle" font-family="Georgia,serif">57.74 ±0.05</text>
-   </svg>
-  </div>
+ <div>
+  <h1>Mario Cristobal-Pascual</h1>
+  <p>Graduate mechanical engineer. I design parts, simulate, make, test, and characterise them.</p>
  </div>
+</div>
+<p class="caption">Blender render of the 2U WUSAT-4 CubeSat.</p>
 </header>
 
 <section class="creds" aria-label="Credentials">
