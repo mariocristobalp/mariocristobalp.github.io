@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
 <style>
-:root{--paper:#f6f3fa;--ink:#160b26;--muted:#5a4d6d;--purple:#4a0e78;--magenta:#b5124f;--navy:#0b2545;--green:#1f7a45;--line:#d8cde8;
+:root{--paper:#f6f3fa;--ink:#160b26;--navy:#191970;--offwhite:#fff4d8;--line:#d8cde8; --credentials:#2c2c2c; --separators:#787878;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#120a1f;--ink:#f1ebfa;--muted:#b3a6c8;--line:#3a2b52}}
 :root[data-theme="dark"]{--paper:#120a1f;--ink:#f1ebfa;--muted:#b3a6c8;--line:#3a2b52}
@@ -21,7 +21,7 @@ a{color:inherit}
 .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
 
 /* hero */
-.hero{background:url("WebsiteHeadlineRender.png") center/cover no-repeat var(--purple);color:#fff;padding:20px 0 16px}
+.hero{background:url("WebsiteHeadlineRender.png") center/cover no-repeat; color:#fff;padding:20px 0 16px}
 .hero .caption{font-size:14px;max-width:none;margin:56px 0 0;opacity:.9}
 @media (min-width:761px){.hero-grid>div{grid-column:2}}
 
@@ -32,14 +32,16 @@ nav a:hover{border-color:#fff}
 h1{font-size:clamp(46px,9vw,104px);letter-spacing:-.02em}
 .hero p{font-size:clamp(20px,2.6vw,28px);max-width:30ch;margin:28px 0 0;line-height:1.35}
 .dim{width:100%;height:auto;max-width:360px;justify-self:end}
-.creds{background:var(--navy);color:#fff}
+
+.creds{background:var(--credentials);color:#fff}
 .creds ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
-.creds li{padding:22px 24px 22px 0;font-size:16px;line-height:1.4;border-left:3px solid var(--magenta);padding-left:16px;margin:18px 0}
+.creds li{padding:22px 24px 22px 0;font-size:16px;line-height:1.4;border-left:3px solid var(--separators);padding-left:16px;margin:18px 0}
 .creds b{display:block;font:400 24px/1.1 "Archivo Black","Arial Black",sans-serif;margin-bottom:4px}
 
-/* bands */
-.band{color:#fff;padding:72px 0}
-.band.p{background:var(--purple)}.band.n{background:var(--navy)}.band.g{background:var(--green)}.band.m{background:var(--magenta)}
+/* Main Porject Background and text colors*/
+.band{color:#000000;padding:72px 0}
+.band.n{background:var(--offwhite)}.band.p{background:var(--offwhite)}.band.g{background:var(--offwhite)}.band.m{background:var(--offwhite)}
+
 .row{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:start}
 .big{font-size:clamp(64px,12vw,148px);letter-spacing:-.03em}
 .cap{font-size:17px;margin-top:10px;max-width:24ch;line-height:1.3}
@@ -86,7 +88,7 @@ footer{font-size:14px;opacity:.7;margin-top:48px}
   <div class="hero-grid">
  <div>
   <h1>Mario Cristobal-Pascual</h1>
-  <p>Graduate mechanical engineer. I design parts, simulate, make, test, and characterise them.</p>
+  <p>Graduate mechanical engineer</p>
  </div>
 </div>
 <p class="caption">Blender render of the 2U WUSAT-4 CubeSat.</p>
@@ -94,19 +96,19 @@ footer{font-size:14px;opacity:.7;margin-top:48px}
 
 <section class="creds" aria-label="Credentials">
  <div class="wrap"><ul>
-  <li><b>MEng, First</b>Mechanical Engineering, University of Warwick</li>
-  <li><b>MSc, Distinction</b>Future Manufacturing and Nanoscale Engineering, UCL. Top of cohort</li>
-  <li><b>IMechE Award</b>For the MEng dissertation</li>
-  <li><b>EN · ES · FR</b>Fluent in all three</li>
+  <li><b> MEng Mechanical Engineering </b> University of Warwick <br> First Class Honours</li>
+  <li><b> MSc Future Manufacturing and Nanoscale Engineering </b> University College London <br> Distinction - Top of cohort</li>
+  <li> <img src="C:\portfolio\ImechE_logo.svg" alt="imechelogo"> <b> Project Award</b>For the MEng dissertation</li>
+  <li><img src="C:\portfolio\Flag_of_the_United_Kingdom_(3-5).svg.webp" width="50" height="30"> <img src="C:\portfolio\spain-flag.webp" width="50" height="30"> <img src="C:\portfolio\Flag-France.webp" width="50" height="30"><b>EN · ES · FR</b>Fluent in all three</li>
  </ul></div>
 </section>
 
 <main id="work">
 <section class="band n">
  <div class="wrap row">
-  <div><div class="big">£100</div><div class="cap">budget for a built and tested prototype</div></div>
+  <div><h1 style="color: red;">This website is a work in progress.</h1><div class="big">£100</div><div class="cap">budget for a built and tested prototype</div></div>
   <div>
-   <h2>Vortex-ring underwater propulsion</h2>
+   <h2>Vortex-ring propulsion</h2>
    <p>My IMechE Award-winning MEng dissertation: a novel propulsion concept, taken from idea to a working prototype and tested for real, on a budget of £100.</p>
    <p>[Add: the problem, how the vortex ring generates thrust, one test result with a number, and what you would change next.]</p>
    <ul class="tags"><li>Prototyping</li><li>Test rig design</li><li>CAD</li><li>MEng dissertation</li></ul>
@@ -120,7 +122,7 @@ footer{font-size:14px;opacity:.7;margin-top:48px}
   <div><div class="big">54.4 µm</div><div class="cap">average tolerance achieved on a 5-axis machined precision vice</div></div>
   <div>
    <h2>Precision vice: from drawing to measured part</h2>
-   <p>A UCL group project (MECH0098, with Shuda Li and Yuyang Zhang). We machined the vice body and jaw from aluminium 6082 on a 5-axis DMG MORI DMU 40, 3D printed the locking lever and pin, then measured everything.</p>
+   <p>A UCL group project. We machined the vice body and jaw from aluminium 6082 on a 5-axis DMG MORI DMU 40, 3D printed the locking lever and pin, then measured everything.</p>
    <p>[Add: your own part in it, for example the assembly and jaw drawings, tool selection or the profilometry.]</p>
    <div class="stats">
     <div><b>5h 09m</b><span>total machining time</span></div>
@@ -199,8 +201,8 @@ footer{font-size:14px;opacity:.7;margin-top:48px}
 <footer class="contact" id="contact">
  <div class="wrap">
   <h2>Let’s talk.</h2>
-  <a href="mailto:your.email@example.com">your.email@example.com</a>
-  <a href="#">linkedin.com/in/your-profile</a>
+  <a href="mailto:mario.cristobal.pascual@gmail.com">mario.cristobal.pascual@gmail.com</a>
+  <a href="https://www.linkedin.com/in/mario-cristobal-pascual/">linkedin.com/in/mario-cristobal-pascual/</a>
   <a href="#">Download my CV (PDF)</a>
   <footer>Based in London. © 2026 Mario Cristobal-Pascual</footer>
  </div>
