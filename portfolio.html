@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mario Cristobal-Pascual | Mechanical Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f6f3fa;--ink:#160b26;--muted:#5a4d6d;--purple:#4a0e78;--magenta:#b5124f;--navy:#0b2545;--green:#1f7a45;--line:#d8cde8;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#120a1f;--ink:#f1ebfa;--muted:#b3a6c8;--line:#3a2b52}}
+:root[data-theme="dark"]{--paper:#120a1f;--ink:#f1ebfa;--muted:#b3a6c8;--line:#3a2b52}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.65 "Source Serif 4",Georgia,serif}
+h1,h2,h3,.big{font-family:"Archivo Black","Arial Black",Impact,sans-serif;font-weight:400;line-height:1;margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid #ffd54a;outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+/* hero */
+.hero{background:var(--purple);color:#fff;padding:20px 0 72px}
+nav{display:flex;gap:22px;justify-content:flex-end;padding-bottom:56px;font-size:16px}
+nav a{text-decoration:none;border-bottom:2px solid transparent}
+nav a:hover{border-color:#fff}
+.hero-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:40px;align-items:center}
+h1{font-size:clamp(46px,9vw,104px);letter-spacing:-.02em}
+.hero p{font-size:clamp(20px,2.6vw,28px);max-width:30ch;margin:28px 0 0;line-height:1.35}
+.dim{width:100%;height:auto;max-width:360px;justify-self:end}
+.creds{background:var(--navy);color:#fff}
+.creds ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.creds li{padding:22px 24px 22px 0;font-size:16px;line-height:1.4;border-left:3px solid var(--magenta);padding-left:16px;margin:18px 0}
+.creds b{display:block;font:400 24px/1.1 "Archivo Black","Arial Black",sans-serif;margin-bottom:4px}
+/* bands */
+.band{color:#fff;padding:72px 0}
+.band.p{background:var(--purple)}.band.n{background:var(--navy)}.band.g{background:var(--green)}.band.m{background:var(--magenta)}
+.row{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:start}
+.big{font-size:clamp(64px,12vw,148px);letter-spacing:-.03em}
+.cap{font-size:17px;margin-top:10px;max-width:24ch;line-height:1.3}
+h2{font-size:clamp(28px,4.4vw,46px);margin-bottom:18px;letter-spacing:-.01em}
+.band p{margin:0 0 16px;max-width:60ch}
+.tags{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:20px 0 0;list-style:none}
+.tags li{border:2px solid rgba(255,255,255,.7);border-radius:99px;padding:2px 14px;font-size:15px}
+.shot{border:2px dashed rgba(255,255,255,.55);border-radius:10px;padding:22px;margin-top:22px;font-size:15px;opacity:.9}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:26px 0 0}
+.stats div{background:rgba(255,255,255,.12);border-radius:10px;padding:14px}
+.stats b{display:block;font:400 clamp(22px,3.2vw,34px)/1.05 "Archivo Black","Arial Black",sans-serif}
+.stats span{font-size:14px;line-height:1.3;display:block;margin-top:6px}
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:30px 0 0;padding:0;list-style:none;counter-reset:s}
+.flow li{counter-increment:s;padding:14px 12px 0 0;border-top:4px solid #fff;font-size:15px;line-height:1.35;position:relative}
+.flow li::before{content:counter(s);font:400 20px "Archivo Black",sans-serif;display:block;margin-bottom:4px}
+.flow b{display:block;font-size:17px}
+/* more */
+.more{padding:72px 0 40px}
+.more h2{margin-bottom:28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:0 48px}
+.item{border-top:4px solid var(--purple);padding:16px 0 28px}
+.item:nth-child(3n+2){border-color:var(--magenta)}.item:nth-child(3n){border-color:var(--green)}
+.item h3{font-size:22px;margin-bottom:10px}
+.item p{margin:0;color:var(--muted);font-size:17px}
+.item .n{font:400 30px/1 "Archivo Black",sans-serif;display:block;margin-bottom:8px}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px 48px;margin-top:8px}
+.skills h3{font-size:18px;margin-bottom:8px;color:var(--magenta)}
+.skills p{margin:0;font-size:17px}
+.contact{background:var(--ink);color:var(--paper);padding:72px 0 56px;margin-top:48px}
+.contact h2{font-size:clamp(34px,6vw,72px)}
+.contact a{font-size:clamp(20px,3vw,30px);display:block;margin-top:14px;width:fit-content;border-bottom:3px solid var(--magenta);text-decoration:none}
+footer{font-size:14px;opacity:.7;margin-top:48px}
+@media (max-width:760px){.hero-grid,.row{grid-template-columns:1fr;gap:28px}.dim{justify-self:start;max-width:260px}.flow{grid-template-columns:1fr 1fr;gap:18px 14px}.band{padding:56px 0}nav{justify-content:flex-start;padding-bottom:36px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="hero">
+ <div class="wrap">
+  <nav aria-label="Main"><a href="#work">Work</a><a href="#more">More projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
+  <div class="hero-grid">
+   <div>
+    <h1>Mario Cristobal-Pascual</h1>
+    <p>Mechanical engineer. I design parts, make them, then measure what I made.</p>
+   </div>
+   <svg class="dim" viewBox="0 0 300 260" role="img" aria-label="Engineering drawing of a rectangular part with a 57.74 plus or minus 0.05 millimetre dimension">
+    <g fill="none" stroke="#fff" stroke-width="2.5">
+     <path d="M40 70h220v110H40z"/><path d="M40 70l50-40h170l0 40M260 70l0 110"/>
+     <circle cx="150" cy="125" r="26"/><circle cx="150" cy="125" r="11"/>
+     <path d="M40 205v22M260 205v22M40 218h220" stroke-width="1.5"/><path d="M40 218l10-5v10zM260 218l-10-5v10z" fill="#fff"/>
+    </g>
+    <text x="150" y="250" fill="#fff" font-size="17" text-anchor="middle" font-family="Georgia,serif">57.74 ±0.05</text>
+   </svg>
+  </div>
+ </div>
+</header>
+
+<section class="creds" aria-label="Credentials">
+ <div class="wrap"><ul>
+  <li><b>MEng, First</b>Mechanical Engineering, University of Warwick</li>
+  <li><b>MSc, Distinction</b>Future Manufacturing and Nanoscale Engineering, UCL. Top of cohort</li>
+  <li><b>IMechE Award</b>For the MEng dissertation</li>
+  <li><b>EN · ES · FR</b>Fluent in all three</li>
+ </ul></div>
+</section>
+
+<main id="work">
+<section class="band n">
+ <div class="wrap row">
+  <div><div class="big">£100</div><div class="cap">budget for a built and tested prototype</div></div>
+  <div>
+   <h2>Vortex-ring underwater propulsion</h2>
+   <p>My IMechE Award-winning MEng dissertation: a novel propulsion concept, taken from idea to a working prototype and tested for real, on a budget of £100.</p>
+   <p>[Add: the problem, how the vortex ring generates thrust, one test result with a number, and what you would change next.]</p>
+   <ul class="tags"><li>Prototyping</li><li>Test rig design</li><li>CAD</li><li>MEng dissertation</li></ul>
+   <div class="shot">Photo or video of the prototype in the water goes here.</div>
+  </div>
+ </div>
+</section>
+
+<section class="band p">
+ <div class="wrap row">
+  <div><div class="big">54.4 µm</div><div class="cap">average tolerance achieved on a 5-axis machined precision vice</div></div>
+  <div>
+   <h2>Precision vice: from drawing to measured part</h2>
+   <p>A UCL group project (MECH0098, with Shuda Li and Yuyang Zhang). We machined the vice body and jaw from aluminium 6082 on a 5-axis DMG MORI DMU 40, 3D printed the locking lever and pin, then measured everything.</p>
+   <p>[Add: your own part in it, for example the assembly and jaw drawings, tool selection or the profilometry.]</p>
+   <div class="stats">
+    <div><b>5h 09m</b><span>total machining time</span></div>
+    <div><b>53.8%</b><span>of that spent finishing</span></div>
+    <div><b>Ra 0.6–1.3 µm</b><span>measured on the vice body with an optical profilometer</span></div>
+   </div>
+   <ol class="flow">
+    <li><b>Drawing</b>Dimensions, tolerances, roughness</li>
+    <li><b>Machine</b>5-axis CNC, 15,000 rpm spindle</li>
+    <li><b>Tooling</b>Roughing and finishing cutters, tool wear</li>
+    <li><b>Metrology</b>Profilometry, SEM and EDS</li>
+   </ol>
+   <ul class="tags"><li>5-axis CNC</li><li>GD&amp;T</li><li>Metrology</li><li>Life cycle assessment</li></ul>
+  </div>
+ </div>
+</section>
+
+<section class="band g">
+ <div class="wrap row">
+  <div><div class="big">12%</div><div class="cap">mass reduction on the WUSAT-4 CubeSat structure</div></div>
+  <div>
+   <h2>WUSAT-4 CubeSat structural analysis</h2>
+   <p>Finite element analysis in Abaqus to ECSS and ESA standards, validated with Airbus. The redesign gave a 28% volume increase while cutting mass by 12%.</p>
+   <p>[Add: loading cases, what you changed in the structure and what the validation showed.]</p>
+   <ul class="tags"><li>Abaqus</li><li>FEA</li><li>ECSS / ESA standards</li><li>Space structures</li></ul>
+  </div>
+ </div>
+</section>
+
+<section class="band m">
+ <div class="wrap row">
+  <div><div class="big">26%</div><div class="cap">mass reduction on the UCL Racing UAS chassis</div></div>
+  <div>
+   <h2>UCL Racing UAS chassis</h2>
+   <p>Topology optimisation and CFD led the design, and the chassis was made in carbon fibre.</p>
+   <p>[Add: your role, the optimisation workflow and a photo of the finished chassis.]</p>
+   <ul class="tags"><li>Topology optimisation</li><li>CFD</li><li>Carbon fibre</li></ul>
+  </div>
+ </div>
+</section>
+
+<section class="band n">
+ <div class="wrap row">
+  <div><div class="big">1970%</div><div class="cap">more energy absorbed per unit mass, and 610% per pound spent</div></div>
+  <div>
+   <h2>3D printed composites for impact toughness</h2>
+   <p>Fibre content and internal geometry were tuned on a composite 3D printer and tested with a pendulum impact rig. The final design was compared against the same material without fibres. A CT scan of the tested part showed where the fibres sat.</p>
+   <ul class="tags"><li>Composites</li><li>Charpy impact testing</li><li>Design optimisation</li></ul>
+  </div>
+ </div>
+</section>
+</main>
+
+<section class="more wrap" id="more">
+ <h2>More projects</h2>
+ <div class="grid">
+  <div class="item"><span class="n">Heatsinks</span><h3>Metal 3D printed heatsink</h3><p>Four fin concepts simulated in Ansys Mechanical and Star-CCM+, then printed. The final design underperformed because I misread the simulation, which taught me why testing matters.</p></div>
+  <div class="item"><span class="n">Inconel 718</span><h3>Heat treatment identification</h3><p>Given three unlabelled samples, I identified the heat treatments from grain size, hardness and microstructure after cutting, mounting, polishing and etching.</p></div>
+  <div class="item"><span class="n">Aluminium</span><h3>Superhydrophobic surfaces</h3><p>Acid and boiling-water etching of aluminium, characterised by SEM, to turn a wettable surface into a water-repelling one.</p></div>
+  <div class="item"><span class="n">Perovskite</span><h3>Characterising 3D printed solar cells</h3><p>A technical report comparing UV-Vis, Raman, PL, XPS, EDS, XRD and AFM, recommending Raman plus AFM as a quick, non-destructive viability check.</p></div>
+  <div class="item"><span class="n">Review</span><h3>Precision manufacturing literature review</h3><p>A 10-page review paper covering machine error sources, ultra-precision machining, additive manufacturing, metrology and sustainability.</p></div>
+  <div class="item"><span class="n">ML + 3D printing</span><h3>UCL composites research</h3><p>Machine-learning-optimised 3D printed materials using Python and a genetic algorithm.</p></div>
+ </div>
+</section>
+
+<section class="wrap" id="skills">
+ <h2>Skills</h2>
+ <div class="skills">
+  <div><h3>Analysis</h3><p>Abaqus, Ansys Mechanical, Star-CCM+, topology optimisation, CFD</p></div>
+  <div><h3>Making</h3><p>5-axis CNC, composite and metal 3D printing, carbon fibre layup, test rig design</p></div>
+  <div><h3>Measuring</h3><p>Optical profilometry, SEM and EDS, optical microscopy, tool wear analysis, GD&amp;T</p></div>
+  <div><h3>Working</h3><p>Python, LaTeX, technical drawing. English, Spanish and French</p></div>
+ </div>
+</section>
+
+<footer class="contact" id="contact">
+ <div class="wrap">
+  <h2>Let’s talk.</h2>
+  <a href="mailto:your.email@example.com">your.email@example.com</a>
+  <a href="#">linkedin.com/in/your-profile</a>
+  <a href="#">Download my CV (PDF)</a>
+  <footer>Based in London. © 2026 Mario Cristobal-Pascual</footer>
+ </div>
+</footer>
+</body>
+</html>
