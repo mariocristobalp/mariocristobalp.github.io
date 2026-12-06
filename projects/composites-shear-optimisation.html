@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ML-optimised composites | Mario Cristobal-Pascual</title>
+<meta name="description" content="MSc thesis at UCL: a validated Abaqus model of the ASTM D5379 shear test, automated in Python and driven by a genetic algorithm to find the best fibre layout for 3D-printed composites.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="project.css">
+</head>
+<body>
+<header class="topbar">
+ <div class="wrap"><a class="home" href="../index.html">Mario Cristobal-Pascual</a><a href="../index.html#work">← All projects</a></div>
+</header>
+
+<section class="hero">
+ <div class="wrap">
+  <p class="eyebrow">MSc thesis · Future Manufacturing and Nanoscale Engineering · UCL · 2025</p>
+  <h1>Machine-learning-optimised 3D-printed composites</h1>
+  <p class="standfirst">A validated finite-element model of the standard composite shear test, driven by a genetic algorithm, to find where continuous carbon fibre should go for the most shear stiffness per gram and per pound.</p>
+  <ul class="facts">
+   <li><b>My role</b>Numerical model, all code and the machine learning. My co-author led the physical testing.</li>
+   <li><b>Where</b>Department of Mechanical Engineering, UCL</li>
+   <li><b>Standards</b>ASTM D5379 (shear), ASTM D638 (tensile)</li>
+   <li><b>Tools</b>Abaqus CAE, Python 3.11, PyGAD, Markforged Mark Two</li>
+  </ul>
+  <figure class="cover"><img src="img/msc/ct-scan.jpg" width="1218" height="530" alt="CT scan of a 3D-printed V-notched shear specimen: bright continuous carbon fibre bands inside a grey Onyx matrix, with a 1 mm scale bar."><figcaption>CT scan of a printed shear specimen: continuous carbon fibre (white) inside the Onyx matrix (grey).</figcaption></figure>
+ </div>
+</section>
+
+<section class="stats" aria-label="Key results">
+ <div class="wrap">
+  <ul>
+   <li><b>3.5×</b><span>shear stiffness from fibre placement in test (1,793 vs 519&nbsp;MPa)</span></li>
+   <li><b>−2%</b><span>stiffness error of the model for the unreinforced matrix</span></li>
+   <li><b>16%</b><span>average stiffness error with fibres along the load</span></li>
+   <li><b>65%</b><span>fibre fraction in the best layout the algorithm found</span></li>
+  </ul>
+ </div>
+</section>
+
+<main>
+ <div class="wrap">
+
+  <section class="chapter read" id="why">
+   <p class="kicker">01 · The question</p>
+   <h2>Where should the fibre go?</h2>
+   <p class="lead">Fibre-reinforced composites give far more strength and stiffness per kilogram than metals. In aircraft, carbon-fibre composites can cut lifetime CO₂ emissions by 14–20%.</p>
+   <p>Continuous-fibre 3D printing adds a new freedom: a second nozzle lays continuous carbon fibre into chosen layers of a printed plastic part, so a designer can reinforce only where it is needed. How to place fibre for tensile loads has been studied and optimised extensively. Shear has received much less attention.</p>
+   <p>This thesis set out to build a framework for optimising shear properties. The plan: develop a finite-element model of the standard shear test, validate it against our own experiments, then hand it to a genetic algorithm that tries fibre layouts automatically and keeps the best.</p>
+   <figure><img src="img/msc/print-orientations.jpg" width="1600" height="1019" loading="lazy" alt="Diagram of a dual-nozzle print head above a print bed with two V-notched specimens, one lying flat and one standing on edge."><figcaption>The two print orientations compared: flat and on edge. Layers build upwards, so the orientation decides where fibre can go.</figcaption></figure>
+  </section>
+
+  <section class="chapter read" id="tests">
+   <p class="kicker">02 · Materials and tests</p>
+   <h2>What the experiments showed</h2>
+   <p>We printed on a Markforged Mark Two with 0.125&nbsp;mm layers. The matrix is Onyx, a nylon filled with 15% chopped carbon fibre, reinforced with continuous carbon fibre filament. Published measurements show that only about 35% of that filament is actually carbon; the rest is binder, which mattered for the model.</p>
+   <p>My co-author led the physical testing on an Instron with digital image correlation (DIC) to measure strain across the whole specimen:</p>
+   <ul class="points">
+    <li><b>Tensile tests (ASTM D638)</b> on plain Onyx showed strong anisotropy: a modulus of 924&nbsp;MPa printed flat, 2,372&nbsp;MPa on edge and 488&nbsp;MPa vertical.</li>
+    <li><b>V-notched shear tests (ASTM D5379)</b> covered 0, 25, 50 and 100% fibre, 0° and 90° fibre direction, both print orientations, and fibre either consolidated on the centreline or distributed through the part. A thickness screening settled on 6&nbsp;mm.</li>
+   </ul>
+   <p>Fibre placement made a large difference. Flat specimens with 100% fibre at 90° reached a shear modulus of 1,793&nbsp;±&nbsp;247&nbsp;MPa, against 519&nbsp;MPa for the matrix alone. Printed flat, distributed fibre usually beat consolidated fibre; printed on edge, the opposite was true.</p>
+   <div class="fig-row">
+    <figure><img src="img/msc/layups-on-edge.jpg" width="1600" height="2182" loading="lazy" alt="Five specimen diagrams showing fibre (yellow) in different amounts and arrangements: 25% and 50% consolidated or distributed, and 100%."><figcaption>On-edge layups tested: (a) 25% consolidated, (b) 25% distributed, (c) 50% consolidated, (d) 50% distributed, (e) 100%.</figcaption></figure>
+    <figure><img src="img/msc/flat-90-curves.jpg" width="1600" height="1304" loading="lazy" alt="Stress-strain curves for flat 90 degree specimens: stiffness and strength rise with fibre content, with 100% fibre the steepest."><figcaption>Flat, 90° shear results: stiffness rises steeply with fibre content.</figcaption></figure>
+   </div>
+  </section>
+
+  <section class="chapter read" id="model">
+   <p class="kicker">03 · The numerical model</p>
+   <h2>Replicating the shear test in Abaqus</h2>
+   <p>I built the model around the experiment so that the two could be compared directly. The Iosipescu shear fixture is modelled as solid loading blocks with a friction coefficient of 0.2, and shear stress comes from the reaction forces on those blocks divided by the notch area.</p>
+   <p>Modelling 0.125&nbsp;mm layers one by one would have made meshing fail, so the fibre sits in a single "composite block" inside the specimen. The block is offset 0.5&nbsp;mm from the outer walls and the notch, matching the four solid layers the slicer always lays before any fibre. The CT scan above confirms that offset.</p>
+   <div class="fig-row">
+    <figure><img src="img/msc/abaqus-assembly.jpg" width="1447" height="711" loading="lazy" alt="Abaqus assembly: a blue V-notched specimen between grey upper and lower loading blocks, with the displacement load and the strain measurement area marked."><figcaption>Simulation assembly: specimen (blue) between the loading blocks.</figcaption></figure>
+    <figure><img src="img/msc/composite-block.jpg" width="1465" height="562" loading="lazy" alt="Transparent specimen showing the composite block inside it."><figcaption>The composite block that carries the fibre layers.</figcaption></figure>
+   </div>
+   <h3>Material models</h3>
+   <ul class="points">
+    <li><b>Onyx:</b> elastic constants from our own tensile and shear tests. For plasticity, I converted test data to true stress and strain, then to von Mises equivalents, and fitted a Johnson–Cook hardening law separately for the flat and on-edge orientations.</li>
+    <li><b>Carbon fibre filament:</b> each fibre layer is a binder–fibre–binder sandwich, so the roughly 35% carbon content is represented directly.</li>
+    <li><b>Mesh:</b> C3D8I incompatible-mode bricks, which handle shear deformation well. A convergence study chose a 1&nbsp;mm seed, about 20,000 elements.</li>
+   </ul>
+   <figure class="figure-limit"><img src="img/msc/mesh-convergence.jpg" width="700" height="525" loading="lazy" alt="Mesh convergence plot: stress settles as element count rises, while CPU time grows steeply."><figcaption>Mesh convergence: stress settles while CPU time keeps climbing, so I chose the smallest mesh that had converged.</figcaption></figure>
+  </section>
+
+  <section class="chapter read" id="automation">
+   <p class="kicker">04 · Automation</p>
+   <h2>Making Abaqus run itself</h2>
+   <p>A genetic algorithm needs to build, mesh, solve and post-process hundreds of models without anyone touching them. I wrote the pipeline in Python 3.11. It generates scripts for Abaqus's own Python 2.7 interpreter, submits jobs in parallel, and extracts stiffness and strength from the results.</p>
+   <p>A fibre layout is described by three numbers: <b>a</b>, the total fibre fraction; <b>b</b>, the number of matrix layers between fibre layers; and <b>c</b>, the share of fibre grown as a solid block from the centreline. A function turns these into an 84-layer on/off array, mirrored about the centreline, and the model builds a fibre or matrix layer for each entry.</p>
+   <h3>The meshing problem</h3>
+   <p>Each layout needed a structured hex mesh with no manual work, which meant partitioning the geometry automatically. More partitions gave better meshes but took much longer:</p>
+   <div class="table-wrap">
+    <table>
+     <thead><tr><th>Partition strategy</th><th>Time to partition</th><th>Outcome</th></tr></thead>
+     <tbody>
+      <tr><td>Fewest partitions, mostly structured mesh</td><td class="num">28&nbsp;s</td><td>Failed at 40% of the solve: sweep-meshed regions</td></tr>
+      <tr><td>Simplified block, two more partitions</td><td class="num">350&nbsp;s</td><td>Failed at 60%: angled elements in the V-notch</td></tr>
+      <tr><td>Fully perpendicular mesh</td><td class="num">&gt;20&nbsp;min</td><td>Worked, but far too slow for a genetic algorithm</td></tr>
+      <tr class="best"><td>On-edge-only composite block geometry</td><td class="num">≈330&nbsp;s</td><td>Fully structured hex mesh, no failures</td></tr>
+     </tbody>
+    </table>
+   </div>
+   <div class="fig-row">
+    <figure><img src="img/msc/mesh-problem.jpg" width="1600" height="669" loading="lazy" alt="Diagram of the problem region where the composite block meets the notch curve, and the first simplification."><figcaption>Where the composite block met the notch curve, the mesh distorted.</figcaption></figure>
+    <figure><img src="img/msc/final-mesh.jpg" width="1156" height="574" loading="lazy" alt="Final fully structured hexahedral mesh on the V-notched specimen."><figcaption>The final, fully structured hex mesh.</figcaption></figure>
+   </div>
+  </section>
+
+  <section class="chapter read" id="validation">
+   <p class="kicker">05 · Validation</p>
+   <h2>Where the model holds, and where it doesn't</h2>
+   <p>I rebuilt every tested layup in the model and compared it with the experiments.</p>
+   <ul class="points">
+    <li><b>Matrix only:</b> stiffness within 2% in both orientations.</li>
+    <li><b>Fibres along the load:</b> 16% average stiffness error.</li>
+    <li><b>Fibres across the load:</b> about 100% error. I traced this to the fibre layers using an upper-bound (rule-of-mixtures) stiffness for a case that is really lower-bound. The fix is to calculate effective properties across the transverse direction as well. The genetic algorithm was already running when I found this, so I recorded it as further work.</li>
+    <li><b>Strength:</b> errors were large because the model has no damage, so I left strength out of the optimisation.</li>
+   </ul>
+   <figure><img src="img/msc/validation-matrix.jpg" width="1600" height="672" loading="lazy" alt="Two plots of simulated against experimental shear stress-strain curves for the matrix, on-edge and flat, closely overlapping in the elastic region."><figcaption>Matrix-only simulation (solid) against experiment (dashed), on edge and flat.</figcaption></figure>
+   <figure><img src="img/msc/validation-longitudinal.jpg" width="1600" height="658" loading="lazy" alt="Plots comparing simulated and experimental curves for specimens with fibres along the load."><figcaption>Fibres along the load: good stiffness agreement, but strength over-predicted without a damage model.</figcaption></figure>
+  </section>
+
+  <section class="chapter read" id="ga">
+   <p class="kicker">06 · The genetic algorithm</p>
+   <h2>Evolving a fibre layout</h2>
+   <p>A genetic algorithm treats each design parameter as a gene. It starts from random layouts, scores each one, breeds the best, and repeats. I used PyGAD with:</p>
+   <ul class="points">
+    <li><b>Fitness:</b> shear stiffness per unit mass plus shear stiffness per unit cost.</li>
+    <li><b>Search:</b> genes a, b and c, with print orientation and fibre direction defined for later runs.</li>
+    <li><b>Settings:</b> 20 layouts per generation, tournament selection of 12 parents, single-point crossover, 50% gene mutation, and elitism so the best layout always survives. The run stops when the best layout is unchanged for three generations.</li>
+   </ul>
+   <div class="fig-row">
+    <figure><img src="img/msc/ga-diagram.jpg" width="973" height="973" loading="lazy" alt="Diagram of a genetic algorithm: population of chromosomes, fitness evaluation, reproduction with mutation, and a new generation with elitism."><figcaption>How the genetic algorithm works.</figcaption></figure>
+    <figure><img src="img/msc/ga-flowchart.jpg" width="1600" height="895" loading="lazy" alt="Flowchart of the Python files: main.py calls Abaqus input generation, parallel job submission and post-processing, then the stiffness calculation and fitness function, looping for each generation."><figcaption>My implementation: Python scripts around Abaqus, looping each generation.</figcaption></figure>
+   </div>
+   <p>The best layout used a = 90, b = 3 and c = 60. Because three-layer spacing left 22 layers unplaced, the actual fibre fraction was 65%: 60% of the fibre in a solid block on the centreline, and the remaining 40% spread out every three layers. For on-edge printing, this suggests that a consolidated core plus distributed outer fibres gives the best shear stiffness for the mass and cost.</p>
+   <figure><img src="img/msc/best-layup.jpg" width="1600" height="450" loading="lazy" alt="Diagram of the best layup: a thick yellow fibre block along the centreline with thinner fibre layers spaced above and below."><figcaption>The best layout found: a consolidated fibre core with spaced layers either side.</figcaption></figure>
+   <figure><img src="img/msc/ga-results.jpg" width="1600" height="439" loading="lazy" alt="Three plots: best fitness rising over generations, strength against stiffness, and cost against stiffness, with the best solution marked by a red star."><figcaption>Genetic algorithm results. The red star marks the best solution.</figcaption></figure>
+   <div class="note"><b class="title">An honest caveat</b><p>An indexing bug in the results loop lost the main run. With the time left, I re-ran a reduced search of two generations with ten layouts each. The result has not converged and needs physical testing, so it is a strong lead rather than a final answer. Each batch of ten took about an hour to build and two to three hours to solve, and 25–33% of the total time went on building input files, not solving.</p></div>
+  </section>
+
+  <section class="chapter read" id="next">
+   <p class="kicker">07 · What I'd do next</p>
+   <h2>Further work</h2>
+   <ul class="points">
+    <li>Re-test with the notch width the standard specifies (11.4&nbsp;mm). Many specimens had already been printed at 12.47&nbsp;mm, following a secondary drawing, before the discrepancy came to light.</li>
+    <li>Print and test the hybrid consolidated-plus-distributed layout the algorithm found.</li>
+    <li>Fix the transverse fibre properties, model walls and infill as separate materials, and add damage initiation so that strength can join the fitness function.</li>
+    <li>Start each job from a pre-partitioned template to remove the partitioning time, then add orientation and fibre direction as genes.</li>
+   </ul>
+   <ul class="tags"><li>Abaqus</li><li>Python</li><li>PyGAD</li><li>Genetic algorithms</li><li>FEA</li><li>Material modelling</li><li>Composites</li><li>Additive manufacturing</li></ul>
+  </section>
+
+  <nav class="next read" aria-label="Next project">
+   <a class="next-link" href="wusat-4-cubesat.html"><span class="label">Next project</span><span class="title">WUSAT-4 CubeSat structure →</span></a>
+   <a class="btn" href="../index.html#work">All projects</a>
+  </nav>
+ </div>
+</main>
+
+<footer class="contact" id="contact">
+ <div class="wrap">
+  <h2>Let’s talk.</h2>
+  <a href="mailto:mario.cristobal.pascual@gmail.com">mario.cristobal.pascual@gmail.com</a>
+  <a href="https://www.linkedin.com/in/mario-cristobal-pascual/">linkedin.com/in/mario-cristobal-pascual/</a>
+  <small>Based in London. © 2026 Mario Cristobal-Pascual</small>
+ </div>
+</footer>
+<script src="project.js"></script>
+</body>
+</html>

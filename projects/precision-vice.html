@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Precision vice | Mario Cristobal-Pascual</title>
+<meta name="description" content="A toolmaker's vice taken from engineering drawings to 5-axis machined, 3D-printed and measured parts, with a tool-wear and sustainability review. UCL, 2025.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="project.css">
+</head>
+<body>
+<header class="topbar">
+ <div class="wrap"><a class="home" href="../index.html">Mario Cristobal-Pascual</a><a href="../index.html#work">← All projects</a></div>
+</header>
+
+<section class="hero">
+ <div class="wrap">
+  <p class="eyebrow">Group project · Precision Manufacturing (MECH0098) · UCL · 2025</p>
+  <h1>Precision vice: from drawing to measured part</h1>
+  <p class="standfirst">Engineering drawings, 5-axis machining, 3D-printed parts, and a full review of surface finish, tool wear and environmental cost for a toolmaker's vice.</p>
+  <ul class="facts">
+   <li><b>Team</b>Three MSc students</li>
+   <li><b>Machine</b>DMG MORI DMU 40: 5-axis CNC, 15,000&nbsp;rpm spindle</li>
+   <li><b>Materials</b>Aluminium 6082; Onyx with fibreglass</li>
+   <li><b>Measurement</b>Alicona optical profilometer, SEM and EDS</li>
+  </ul>
+  <figure class="cover"><img src="img/vice/cover.jpg" width="1175" height="705" alt="Close-up of the finished aluminium vice, with a mirror-like machined jaw and a row of circular pockets along the body."><figcaption>The finished vice body and jaw, machined from aluminium 6082.</figcaption></figure>
+ </div>
+</section>
+
+<section class="stats" aria-label="Key results">
+ <div class="wrap">
+  <ul>
+   <li><b>54.4&nbsp;µm</b><span>average tolerance achieved</span></li>
+   <li><b>5h&nbsp;09m</b><span>total machining time (5h&nbsp;9m&nbsp;36s)</span></li>
+   <li><b>53.8%</b><span>of machining time spent on finishing passes</span></li>
+   <li><b>Ra&nbsp;0.60–1.28&nbsp;µm</b><span>measured across the vice body's faces</span></li>
+  </ul>
+ </div>
+</section>
+
+<main>
+ <div class="wrap">
+
+  <section class="chapter read" id="role">
+   <p class="kicker">My role</p>
+   <h2>What I did</h2>
+   <p class="todo">Write two or three sentences on your own part: for example, which drawings you produced, whether you chose the tools or programmed the CAM, and which measurements you ran and analysed.</p>
+  </section>
+
+  <section class="chapter read" id="drawings">
+   <p class="kicker">01 · Drawings</p>
+   <h2>Precision starts on paper</h2>
+   <p class="lead">The first step was to decide what "precise" meant for each feature.</p>
+   <p>We produced drawings for the jaw, the body and the assembly, with a bill of materials. They define the critical dimensions and tolerances, and give surface-roughness requirements as ISO 1302 symbols. Everything downstream, from tool choice to what we measured, followed from these drawings.</p>
+   <figure><img src="img/vice/assembly-drawing.jpg" width="1187" height="848" loading="lazy" alt="Assembly drawing of the precision vice with numbered parts, a parts list and a jaw sub-assembly view."><figcaption>Assembly drawing with bill of materials.</figcaption></figure>
+   <div class="fig-row">
+    <figure><img src="img/vice/jaw-drawing.jpg" width="1196" height="855" loading="lazy" alt="Engineering drawing of the vice jaw with multiple views, a section, chamfers and roughness symbols."><figcaption>Vice jaw drawing.</figcaption></figure>
+    <figure><img src="img/vice/body-drawing.jpg" width="1458" height="1028" loading="lazy" alt="Engineering drawing of the vice body with bottom-up, side, rear and top-down views."><figcaption>Vice body drawing.</figcaption></figure>
+   </div>
+  </section>
+
+  <section class="chapter read" id="machining">
+   <p class="kicker">02 · Machining</p>
+   <h2>Choosing tools for the finish we needed</h2>
+   <p>We machined the body and jaw from aluminium 6082 on a DMG MORI DMU 40, a 5-axis machine with a 15,000&nbsp;rpm spindle.</p>
+   <ul class="points">
+    <li><b>Roughing:</b> face mill, shoulder mill, end mill, and drills and taps.</li>
+    <li><b>Finishing candidates:</b> PCD end mills, a solid-carbide high-accuracy finishing cutter, a finishing face mill and a ball-nosed end mill.</li>
+    <li><b>Trade-offs:</b> the 12&nbsp;mm PCD end mill vibrated too much, and the 6&nbsp;mm PCD was too short to reach. A true mirror finish needs spindle speeds above 40,000&nbsp;rpm, beyond this machine, so we chose tools for the best finish within its limits.</li>
+   </ul>
+   <p>Finishing took 53.8% of the 5h 09m total machining time, which shows where the precision is paid for.</p>
+   <div class="fig-row three align-end">
+    <figure><img src="img/vice/cam-roughing.jpg" width="661" height="626" loading="lazy" alt="CAM simulation of a cutting tool above the vice body clamped in a green fixture."><figcaption>CAM set-up in the 5-axis fixture.</figcaption></figure>
+    <figure><img src="img/vice/cam-finishing.jpg" width="928" height="720" loading="lazy" alt="CAM simulation of a ball-nosed finishing pass along the vice body."><figcaption>Finishing toolpath simulation.</figcaption></figure>
+    <figure><img src="img/vice/on-the-machine.jpg" width="412" height="735" loading="lazy" alt="Photo inside the machine enclosure with the vice body clamped under the spindle."><figcaption>On the DMU 40.</figcaption></figure>
+   </div>
+  </section>
+
+  <section class="chapter read" id="printing">
+   <p class="kicker">03 · 3D-printed parts</p>
+   <h2>Printing what milling can't easily make</h2>
+   <p>The locking lever and pin needed custom geometry that would have been slow and awkward to mill, so we printed them in Onyx reinforced with fibreglass. The fibre routing was set up in Markforged's Eiger slicer.</p>
+   <div class="fig-row">
+    <figure><img src="img/vice/print-slice.jpg" width="422" height="280" loading="lazy" alt="Slicer view of the locking lever with fibreglass paths shown in yellow inside purple Onyx."><figcaption>Fibre paths (yellow) inside the locking lever in Eiger.</figcaption></figure>
+    <figure><img src="img/vice/printed-parts.jpg" width="931" height="768" loading="lazy" alt="Printed parts on the build plate."><figcaption>Printed parts on the build plate.</figcaption></figure>
+   </div>
+   <div class="fig-row">
+    <figure><img src="img/vice/machined-parts.jpg" width="1005" height="754" loading="lazy" alt="The machined vice body, jaw, printed lever and pin, and fasteners laid out before assembly."><figcaption>Every part, ready for assembly.</figcaption></figure>
+    <figure><img src="img/vice/assembled-vice.jpg" width="671" height="895" loading="lazy" alt="The assembled vice on a workbench."><figcaption>The assembled vice.</figcaption></figure>
+   </div>
+  </section>
+
+  <section class="chapter read" id="metrology">
+   <p class="kicker">04 · Metrology</p>
+   <h2>Measuring what we made</h2>
+   <h3>Surface roughness</h3>
+   <p>We scanned the key functional surfaces of the vice body with an Alicona InfiniteFocus optical profilometer and calculated Ra, Rq and Rz. Average Ra ranged from 0.60&nbsp;µm on the top face to 1.28&nbsp;µm on the back face.</p>
+   <div class="table-wrap">
+    <table>
+     <thead><tr><th>Vice body surface</th><th>Average Ra</th></tr></thead>
+     <tbody>
+      <tr><td>Top</td><td class="num">0.60&nbsp;µm</td></tr>
+      <tr><td>Bottom interface</td><td class="num">0.64&nbsp;µm</td></tr>
+      <tr><td>Interface side</td><td class="num">0.67&nbsp;µm</td></tr>
+      <tr><td>Interface</td><td class="num">0.75&nbsp;µm</td></tr>
+      <tr><td>Back</td><td class="num">1.28&nbsp;µm</td></tr>
+     </tbody>
+    </table>
+   </div>
+   <div class="fig-row narrow-first align-end">
+    <figure><img src="img/vice/profilometer.jpg" width="389" height="503" loading="lazy" alt="The Alicona optical profilometer."><figcaption>Alicona InfiniteFocus profilometer.</figcaption></figure>
+    <figure><img src="img/vice/roughness-profile.jpg" width="519" height="290" loading="lazy" alt="Surface scan with measurement lines and the extracted roughness profile, Ra 0.8902."><figcaption>A measured surface profile.</figcaption></figure>
+   </div>
+
+   <h3>Tool wear</h3>
+   <p>We compared new and used cutting edges on the same instrument. The used edge was 37% rougher (Ra 0.806 to 1.102&nbsp;µm, Rz 4.51 to 7.18&nbsp;µm), and about 10% of its length showed defects.</p>
+   <div class="table-wrap">
+    <table>
+     <thead><tr><th>Edge parameter</th><th>New edge</th><th>Used edge</th></tr></thead>
+     <tbody>
+      <tr><td>Mean edge radius</td><td class="num">5.03&nbsp;µm</td><td class="num">4.53&nbsp;µm</td></tr>
+      <tr><td>Rake angle</td><td class="num">15.66°</td><td class="num">15.46°</td></tr>
+      <tr><td>Wedge angle</td><td class="num">62.40°</td><td class="num">62.17°</td></tr>
+      <tr><td>Edge Ra</td><td class="num">0.806&nbsp;µm</td><td class="num">1.102&nbsp;µm</td></tr>
+      <tr><td>Edge length with defects</td><td class="num">0%</td><td class="num">9.88%</td></tr>
+     </tbody>
+    </table>
+   </div>
+   <div class="fig-row">
+    <figure><img src="img/vice/tool-edge.jpg" width="301" height="299" loading="lazy" alt="Optical scan of a cutting edge with the rake and clearance surfaces labelled."><figcaption>Scanning the rake and clearance surfaces of a cutting edge.</figcaption></figure>
+    <figure><img src="img/vice/tool-wear-difference.jpg" width="539" height="305" loading="lazy" alt="Colour difference map comparing new and used tool edges."><figcaption>Difference map between the new and used edge.</figcaption></figure>
+   </div>
+
+   <h3>Chip analysis</h3>
+   <p>We examined the collected chips with SEM and energy-dispersive X-ray spectroscopy (EDS). Only aluminium was identified, so no measurable tool material had transferred to the chips.</p>
+   <figure><img src="img/vice/eds-map.jpg" width="949" height="624" loading="lazy" alt="Layered EDS image of a machined aluminium chip surface."><figcaption>Layered EDS image of a chip.</figcaption></figure>
+  </section>
+
+  <section class="chapter read" id="sustainability">
+   <p class="kicker">05 · Sustainability</p>
+   <h2>What precision costs the environment</h2>
+   <p>We assessed material use and ran a life-cycle comparison of CNC machining against traditional grinding, and of the 3D-printed parts.</p>
+   <div class="table-wrap">
+    <table>
+     <thead><tr><th></th><th>Vice body</th><th>Vice jaw</th><th>Traditional grinding (est.)</th></tr></thead>
+     <tbody>
+      <tr><td>Stock volume</td><td class="num">1,234,000&nbsp;mm³</td><td class="num">311,700&nbsp;mm³</td><td>—</td></tr>
+      <tr><td>Final part volume</td><td class="num">330,200&nbsp;mm³</td><td class="num">104,800&nbsp;mm³</td><td>—</td></tr>
+      <tr><td>Machining time</td><td class="num">201&nbsp;min</td><td class="num">102&nbsp;min</td><td>—</td></tr>
+      <tr><td>Material removal rate</td><td class="num">4,494&nbsp;mm³/min</td><td class="num">2,028&nbsp;mm³/min</td><td class="num">&lt;500&nbsp;mm³/min</td></tr>
+      <tr><td>Material utilisation</td><td class="num">26.8%</td><td class="num">33.6%</td><td class="num">&lt;20%</td></tr>
+      <tr><td>Coolant</td><td>CUTSOL Ultra V7, &lt;1&nbsp;L</td><td>CUTSOL Ultra V7, &lt;1&nbsp;L</td><td>High usage</td></tr>
+     </tbody>
+    </table>
+   </div>
+   <figure class="figure-limit"><img src="img/vice/lca-cnc-vs-grinding.jpg" width="746" height="513" loading="lazy" alt="Bar chart of energy by life-cycle stage for CNC machining and traditional grinding, dominated by material and manufacture."><figcaption>Life-cycle energy, CNC machining against traditional grinding.</figcaption></figure>
+   <p>Most of the stock ended up as swarf, so the biggest improvements would be minimum-quantity-lubrication or dry machining, toolpaths optimised to avoid over-cutting, 3D-printed fixtures, and recycling the aluminium chips.</p>
+   <ul class="tags"><li>5-axis CNC</li><li>CAM</li><li>GD&amp;T</li><li>Engineering drawings</li><li>Optical profilometry</li><li>SEM / EDS</li><li>Tool wear</li><li>Life cycle assessment</li><li>Markforged</li></ul>
+  </section>
+
+  <nav class="next read" aria-label="Next project">
+   <a class="next-link" href="ucl-racing-uas-chassis.html"><span class="label">Next project</span><span class="title">UCL Racing UAS chassis →</span></a>
+   <a class="btn" href="../index.html#work">All projects</a>
+  </nav>
+ </div>
+</main>
+
+<footer class="contact" id="contact">
+ <div class="wrap">
+  <h2>Let’s talk.</h2>
+  <a href="mailto:mario.cristobal.pascual@gmail.com">mario.cristobal.pascual@gmail.com</a>
+  <a href="https://www.linkedin.com/in/mario-cristobal-pascual/">linkedin.com/in/mario-cristobal-pascual/</a>
+  <small>Based in London. © 2026 Mario Cristobal-Pascual</small>
+ </div>
+</footer>
+<script src="project.js"></script>
+</body>
+</html>

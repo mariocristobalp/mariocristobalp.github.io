@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>WUSAT-4 CubeSat structure | Mario Cristobal-Pascual</title>
+<meta name="description" content="Rail design and a component-mounting concept for the WUSAT-4 3U CubeSat, using Abaqus topology optimisation and non-linear FEA to ESA Fly Your Satellite requirements.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="project.css">
+</head>
+<body>
+<header class="topbar">
+ <div class="wrap"><a class="home" href="../index.html">Mario Cristobal-Pascual</a><a href="../index.html#work">← All projects</a></div>
+</header>
+
+<section class="hero">
+ <div class="wrap">
+  <p class="eyebrow">Group project · University of Warwick · 2023–24 · Sponsored by Airbus Defence and Space</p>
+  <h1>WUSAT-4 CubeSat structure</h1>
+  <p class="standfirst">Designing the load-bearing rails and a component-mounting concept for a 3U student satellite, using topology optimisation and non-linear FEA, to ESA's Fly Your Satellite requirements.</p>
+  <ul class="facts">
+   <li><b>My role</b>Structure &amp; Mechanisms: rail design and the cross-member-based mounting concept</li>
+   <li><b>Team</b>8 students across 8 subsystems, working concurrently</li>
+   <li><b>Industry</b>Fortnightly progress reviews with Airbus engineers</li>
+   <li><b>Tools</b>Abaqus/CAE 2023 with Tosca, Fusion 360, Granta EduPack</li>
+  </ul>
+  <figure class="cover"><img src="../WebsiteHeadlineRender.png" width="1920" height="1080" alt="Blender render of the WUSAT-4 CubeSat with gold solar panels, in orbit above Earth."><figcaption>Blender render of WUSAT-4 in its earlier 2U form. During the year, the team moved the design to 3U.</figcaption></figure>
+ </div>
+</section>
+
+<section class="stats" aria-label="Key results">
+ <div class="wrap">
+  <ul>
+   <li><b>38.8%</b><span>lighter rail after optimisation, from 58.5&nbsp;g to 35.8&nbsp;g</span></li>
+   <li><b>24.6&nbsp;MPa</b><span>worst peak stress in my mounting concept at 20 g with a 6&nbsp;kg satellite</span></li>
+   <li><b>406&nbsp;Hz</b><span>first natural frequency of the 3U frame, against a 130&nbsp;Hz requirement</span></li>
+   <li><b>Phase&nbsp;B</b><span>ECSS preliminary design reached by the team</span></li>
+  </ul>
+ </div>
+</section>
+
+<main>
+ <div class="wrap">
+
+  <section class="chapter read" id="mission">
+   <p class="kicker">01 · The mission</p>
+   <h2>A student satellite with a biological payload</h2>
+   <p class="lead">WUSAT-4 is the University of Warwick's fourth student satellite, designed to carry the Fluorescent Deep Space Petri-Pod, a biological experiment. Ours was the second cohort to work on it.</p>
+   <p>Our aim was to take the satellite from feasibility (ECSS Phase A) to a complete preliminary design (the end of Phase B), developed and checked by simulation rather than physical tests. The eight subsystems worked concurrently, so a change in one reached the others quickly. The biggest such change came at the end of the first term, when the team moved from a 2U to a 3U CubeSat, driven by the power, structure and thermal subsystems.</p>
+   <p>Airbus Defence and Space sponsored the project. Every fortnight we presented progress to Airbus engineers and brought them our hardest problems. We also visited Airbus in Stevenage to present alongside other university CubeSat teams.</p>
+  </section>
+
+  <section class="chapter read" id="start">
+   <p class="kicker">02 · Starting point</p>
+   <h2>A new kind of chassis</h2>
+   <p>The previous team's structure was a visual CAD model with the rails merged into the side panels. It had no fasteners, threads or component mounting, and because the rails must be anodised, the whole panels would have needed anodising too. Their FEA fixed an entire face of the satellite, while in reality only the rails touch the deployer.</p>
+   <p>Our subsystem moved to a rail, cross-member and plate chassis, the arrangement most current CubeSats use. With the School of Engineering workshop we chose aluminium 6082-T6 for the rails, which the workshop can anodise reliably, and 7075-T6 for the cross-members, with M3 fasteners throughout to match the solar panels, antenna and electronics.</p>
+  </section>
+
+  <section class="chapter read" id="rails">
+   <p class="kicker">03 · My work: the rails</p>
+   <h2>From topology optimisation to a 35.8&nbsp;g rail</h2>
+   <p>I started with a simplified rail built from the Fly Your Satellite (FYS-4) dimensions and the solar-panel hole pattern, and ran an Abaqus Tosca topology optimisation on it. The objective was to minimise strain energy at 50% of the original volume, with the outer faces and hole bores frozen. The load was the maximum 2U satellite mass of 4&nbsp;kg, shared across the eight mounting holes.</p>
+   <div class="fig-row">
+    <figure><img src="img/wusat/tosca-setup.jpg" width="1600" height="591" loading="lazy" alt="Abaqus model of the simplified input rail with loads at the mounting holes."><figcaption>Tosca input geometry with loads at the mounting holes.</figcaption></figure>
+    <figure><img src="img/wusat/tosca-result.jpg" width="849" height="308" loading="lazy" alt="Green meshed optimisation result showing material kept around the mounting points."><figcaption>Optimisation result: material concentrated around the mounting points.</figcaption></figure>
+   </div>
+   <p>Optimisation output is a hint, not a part. I redrew it in Fusion 360 as a shape the workshop could machine, then stretched it to the 3U length of 340.5&nbsp;mm with the 3U solar-panel hole positions. That first 3U rail weighed 58.5&nbsp;g.</p>
+   <figure><img src="img/wusat/rail-initial-3u.jpg" width="1561" height="571" loading="lazy" alt="CAD model of the initial 3U rail with mounting bosses along its length."><figcaption>The first 3U rail, 58.5&nbsp;g.</figcaption></figure>
+
+   <h3>Getting the boundary conditions right</h3>
+   <p>For 3U, the maximum mass rose to 6&nbsp;kg. A mesh convergence study settled on about 31,000 elements, and the vertical load case peaked at only 3.55&nbsp;MPa. Lateral loads were harder to model honestly:</p>
+   <ul class="points">
+    <li>With the rail alone against an analytical surface representing the deployer, it bent sideways and showed 40.8&nbsp;MPa at one corner. A single rail cannot be judged in isolation, because the cross-members are what stop it bending.</li>
+    <li>So I added the cross-members, joined to the rails with coupling constraints and hinge connector sections with an aluminium-on-aluminium friction coefficient of 1.05. I then applied 588.6&nbsp;N, half of a 20 g load at maximum mass, through the deployer surface with non-linear contact.</li>
+    <li>Result: 11.6&nbsp;MPa peak on the rail, 21.6&nbsp;MPa on the cross-members and 0.0098&nbsp;mm deflection. Interestingly, the peak sat where rail and cross-member touch, not around the holes.</li>
+   </ul>
+   <div class="fig-row">
+    <figure><img src="img/wusat/rail-mesh-convergence.jpg" width="700" height="525" loading="lazy" alt="Mesh convergence plot of peak stress and deflection against number of elements for the rail."><figcaption>Mesh convergence for the rail.</figcaption></figure>
+    <figure><img src="img/wusat/frame-lateral-stress.jpg" width="1121" height="551" loading="lazy" alt="Stress contour of two rails joined by cross-members under lateral load."><figcaption>Lateral load case with cross-members and non-linear contact.</figcaption></figure>
+   </div>
+   <p>That left a lot of headroom, so I removed material: the inside chamfer became L-shaped cut-outs between the solar-panel holes, with 2&nbsp;mm walls kept for machining. The rail dropped to <b>35.8&nbsp;g, 38.8% lighter</b>. Re-running both load cases showed that stress was no longer the limit. The workshop's machining capability and the FYS dimensions were.</p>
+   <figure><img src="img/wusat/rail-iteration-1.jpg" width="1471" height="452" loading="lazy" alt="CAD of the lighter rail with L-shaped cut-outs between the mounting points."><figcaption>Rail iteration 1: 35.8&nbsp;g.</figcaption></figure>
+   <p>I built the Fusion 360 model with named parameters for wall thickness, hole offsets and rail width, so that next year's team can change the design in minutes. I also flagged one risk for them: a 1.25&nbsp;mm minimum wall near the cross-member mounts, which needs a workshop review and a finer mesh.</p>
+   <figure><img src="img/wusat/drawing-rail.jpg" width="1117" height="787" loading="lazy" alt="Engineering drawing titled Rail Cross-member mounting, final design, with top-down and side views."><figcaption>My released drawing of the rail for the cross-member mounting concept.</figcaption></figure>
+  </section>
+
+  <section class="chapter read" id="mounting">
+   <p class="kicker">04 · My work: component mounting</p>
+   <h2>Mounting the electronics on the cross-members</h2>
+   <p>The electronics follow the PC/104 hole pattern. The payload geometry had not been supplied, so the subsystem developed two mounting concepts for the next team to choose between: brackets bolted to the rails, designed by a teammate, and my concept, which builds the mounting into the cross-members.</p>
+   <ul class="points">
+    <li>The 85.7&nbsp;mm PC/104 hole spacing clashed with the rails if cross-members ran on every side, so I removed those along the Y axis.</li>
+    <li>That also removed threads the solar panels needed, so I added a triangular extrusion to carry the thread, with walls of at least 2&nbsp;mm.</li>
+    <li>The hole pattern is asymmetric, so the cross-members differ on the positive and negative faces.</li>
+    <li>I modified the rails for clearance and moved their mounting holes down 1.5&nbsp;mm, which thickened the walls around the solar-panel holes and kept the antenna height low.</li>
+   </ul>
+   <div class="fig-row">
+    <figure><img src="img/wusat/cm-mount-cross-member.jpg" width="1066" height="707" loading="lazy" alt="CAD of the adapted cross-member with the triangular threaded extrusion and mounting hole sketch."><figcaption>The adapted cross-member, with the triangular thread boss.</figcaption></figure>
+    <figure><img src="img/wusat/cm-mount-rail.jpg" width="1412" height="613" loading="lazy" alt="CAD of a rail pair with three cross-members for the mounting concept."><figcaption>The modified rail assembly.</figcaption></figure>
+   </div>
+   <h3>Checking it at 20 g</h3>
+   <p>I set up the Abaqus model with hinge connector sections and analytical surfaces in non-linear contact with the rails, and modelled the component standoffs as simple cylinders. Because the internal components were not yet final, I used a worst case of a 6&nbsp;kg satellite at 20 g, in line with requirements W4-STR-16 and -17.</p>
+   <div class="table-wrap">
+    <table>
+     <thead><tr><th>Load case (6&nbsp;kg at 20 g)</th><th>Peak von Mises stress</th><th>Peak deflection</th><th>Where</th></tr></thead>
+     <tbody>
+      <tr><td>Side load, Y axis</td><td class="num">18.7&nbsp;MPa</td><td class="num">0.013&nbsp;mm</td><td>Around the solar-panel holes</td></tr>
+      <tr><td>Side load, X axis</td><td class="num">12.9&nbsp;MPa</td><td class="num">0.007&nbsp;mm</td><td>—</td></tr>
+      <tr><td>Top load, Z axis</td><td class="num">24.6&nbsp;MPa</td><td class="num">0.0046&nbsp;mm</td><td>Rail–cross-member contact</td></tr>
+     </tbody>
+    </table>
+   </div>
+   <p>Every case stays far below the 495&nbsp;MPa yield strength of the 7075 cross-members. The peak at the rail–cross-member contact suggests adding tolerances between those parts, which I listed for the next team.</p>
+   <div class="fig-row">
+    <figure><img src="img/wusat/cm-mount-y-stress.jpg" width="1600" height="787" loading="lazy" alt="Stress contour of the full 3U frame under a 20 g Y-axis side load."><figcaption>Y-axis side load: stress.</figcaption></figure>
+    <figure><img src="img/wusat/cm-mount-y-deflection.jpg" width="1600" height="787" loading="lazy" alt="Deflection contour of the full 3U frame under a 20 g Y-axis side load."><figcaption>Y-axis side load: deflection, 0.013&nbsp;mm at most.</figcaption></figure>
+   </div>
+   <div class="fig-row narrow-first">
+    <figure><img src="img/wusat/general-assembly.jpg" width="283" height="683" loading="lazy" alt="CAD of the 3U CubeSat general assembly with electronics boards and the payload volume."><figcaption>General assembly with components.</figcaption></figure>
+    <figure><img src="img/wusat/drawing-cross-member.jpg" width="1247" height="851" loading="lazy" alt="Engineering drawing titled Cross-member with mounting, rear side, final design."><figcaption>My released drawing of the cross-member with mounting.</figcaption></figure>
+   </div>
+  </section>
+
+  <section class="chapter read" id="handover">
+   <p class="kicker">05 · Team result and handover</p>
+   <h2>Close to the end of Phase B</h2>
+   <p>A team modal analysis found a first natural frequency of 637.9&nbsp;Hz for the 2U frame and 406.4&nbsp;Hz for 3U, both far above the 130&nbsp;Hz requirement, so the move to 3U did not put stiffness at risk. With drawings released for the final rails and cross-members, the subsystem finished at or near the end of Phase B.</p>
+   <p>For the next cohort we set out a path to Phase C: a design review with Airbus, then staged prototypes (3D printed, then machined in a non-metal, then in flight material), followed by the FYS tests for natural frequency, quasi-static 10 g loads, random vibration, shock and sine vibration. We also recommended correlating the simulations with tests on a machined cross-member, because the 250,000-node limit of the academic Abaqus licence prevented full-structure convergence studies.</p>
+  </section>
+
+  <section class="chapter read" id="lessons">
+   <p class="kicker">06 · What I learned</p>
+   <h2>Lessons</h2>
+   <ul class="points">
+    <li><b>Boundary conditions decide whether FEA means anything.</b> The same rail looked overstressed alone and comfortable once the cross-members were modelled properly.</li>
+    <li><b>Manufacturability sets the final shape.</b> Topology optimisation showed where the load paths were; the workshop's limits decided the part.</li>
+    <li><b>Interfaces are most of the work.</b> Solar panels, antenna, PC/104 boards and the deployer all put constraints on two small parts.</li>
+    <li><b>Reviews with industry sharpen the work.</b> Presenting to Airbus engineers every two weeks meant every decision needed a clear reason.</li>
+   </ul>
+   <ul class="tags"><li>Abaqus</li><li>Tosca topology optimisation</li><li>Non-linear contact</li><li>Fusion 360</li><li>Engineering drawings</li><li>ECSS / ESA standards</li><li>Space structures</li></ul>
+  </section>
+
+  <nav class="next read" aria-label="Next project">
+   <a class="next-link" href="precision-vice.html"><span class="label">Next project</span><span class="title">Precision vice: from drawing to measured part →</span></a>
+   <a class="btn" href="../index.html#work">All projects</a>
+  </nav>
+ </div>
+</main>
+
+<footer class="contact" id="contact">
+ <div class="wrap">
+  <h2>Let’s talk.</h2>
+  <a href="mailto:mario.cristobal.pascual@gmail.com">mario.cristobal.pascual@gmail.com</a>
+  <a href="https://www.linkedin.com/in/mario-cristobal-pascual/">linkedin.com/in/mario-cristobal-pascual/</a>
+  <small>Based in London. © 2026 Mario Cristobal-Pascual</small>
+ </div>
+</footer>
+<script src="project.js"></script>
+</body>
+</html>

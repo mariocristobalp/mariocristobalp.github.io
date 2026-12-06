@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vortex-ring propulsion | Mario Cristobal-Pascual</title>
+<meta name="description" content="A salp-inspired vortex-ring thruster, designed, built and tested on a £100 budget. IMechE Project Award, MEng Mechanical Engineering, University of Warwick.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="project.css">
+</head>
+<body>
+<header class="topbar">
+ <div class="wrap"><a class="home" href="../index.html">Mario Cristobal-Pascual</a><a href="../index.html#work">← All projects</a></div>
+</header>
+
+<section class="hero">
+ <div class="wrap">
+  <p class="eyebrow"><span class="badge">IMechE Project Award</span> MEng dissertation · University of Warwick</p>
+  <h1>Vortex-ring propulsion</h1>
+  <p class="standfirst">A thruster inspired by salps, taken from a sketch to a working underwater prototype and a purpose-built thrust rig, for £100.</p>
+  <ul class="facts">
+   <li><b>Role</b>Sole designer, builder and tester (individual project)</li>
+   <li><b>Where</b>School of Engineering, University of Warwick</li>
+   <li><b>Recognition</b>IMechE Project Award, 2024</li>
+   <li><b>Tools</b>Fusion 360, FDM 3D printing, Arduino, MATLAB</li>
+  </ul>
+  <figure class="cover plain"><img src="img/vortex/cover-prototype.jpg" width="1482" height="535" alt="The finished thruster: a clear acrylic cylinder with a spring and piston, driven by a black 3D-printed gearbox and motor housing."></figure>
+ </div>
+</section>
+
+<section class="stats" aria-label="Key results">
+ <div class="wrap">
+  <ul>
+   <li><b>50%</b><span>of the time-averaged thrust came from vortex-ring formation</span></li>
+   <li><b>1.24&nbsp;N</b><span>peak impulse force, 12-tooth pinion with piston stopper</span></li>
+   <li><b>L/D&nbsp;3.53</b><span>stroke ratio, close to the optimal formation number of about 4</span></li>
+   <li><b>£100</b><span>total budget for the prototype and test rig</span></li>
+  </ul>
+ </div>
+</section>
+
+<main>
+ <div class="wrap">
+
+  <section class="chapter read" id="idea">
+   <p class="kicker">01 · The idea</p>
+   <h2>Borrowing a trick from salps</h2>
+   <p class="lead">Vortex rings are doughnut-shaped vortices that form when fluid is pushed out of an opening in a short, sharp pulse. Nature uses them everywhere, from the left ventricle of the heart to how jellyfish, squid and salps swim.</p>
+   <p>They matter for propulsion because they are efficient. Marine propellers are typically below 70% efficient, while some fish reach 70–90%, and experiments that compared a steady jet directly with a pulsed, vortex-ring jet measured efficiency gains of 40–70%. That is attractive for autonomous underwater vehicles, where efficiency sets range, and for slow, precise manoeuvring, where propellers struggle.</p>
+   <p>Published designs fall into three groups: zero-net-mass-flux jets that suck in and push out through the same hole, like a jellyfish; propeller-driven pulsed jets; and biomimetic robots. I needed something simple enough to build in one academic year but new enough to be worth testing.</p>
+   <p>I started from the classic piston and cylinder and adapted it to behave more like a salp. Salps have openings at both ends: they take water in at the front and push it out of the back, and their energy cost per kilogram per metre is estimated at 0.6–2.1&nbsp;J, compared with 7.6–12.6&nbsp;J for squid. A one-way valve in the piston gives my design the same through-flow, and a motor and gearbox make it fire repeatedly.</p>
+   <figure><img src="img/vortex/concept-sketch.jpg" width="1600" height="519" loading="lazy" alt="Concept sketch: a nozzle at the front, a cylinder with a one-way valve in the piston, a spring behind it, and a gearbox and motor underneath."><figcaption>The first concept sketch: nozzle, piston with a one-way valve, spring, gearbox and motor.</figcaption></figure>
+  </section>
+
+  <section class="chapter read" id="design">
+   <p class="kicker">02 · Design</p>
+   <h2>Three assemblies, designed around the piston</h2>
+
+   <h3>Piston and cylinder</h3>
+   <p>The piston and cylinder are two clear acrylic tubes, so that dye could show the flow during testing. A gear rack pulls the piston back against a spring; when the rack is released, the spring fires the piston forward and pushes a slug of water out of the 17&nbsp;mm nozzle.</p>
+   <p>The one-way valve is a steel ball that seats on a 3D-printed conical seal with a rubber ring, and a metal bar stops the ball escaping. The valve closes on the power stroke and opens on the return, so water flows through the device as it does through a salp. I designed the printed parts for printing: flat bases and 45° slopes under overhangs.</p>
+   <figure><img src="img/vortex/piston-cylinder-section.jpg" width="1600" height="427" loading="lazy" alt="Labelled cross-section of the piston-cylinder assembly showing nozzle, piston walls, cylinder walls, gear rack, one-way valve and spring."><figcaption>Cross-section of the piston-cylinder assembly.</figcaption></figure>
+   <figure><img src="img/vortex/one-way-valve-parts.jpg" width="1600" height="421" loading="lazy" alt="One-way valve parts: a metal bar, a steel bearing ball, a rubber ring and a 3D-printed rear seal."><figcaption>One-way valve parts: (a) retaining bar, (b) bearing ball, (c) rubber ring, (d) 3D-printed rear seal.</figcaption></figure>
+
+   <h3>Powertrain</h3>
+   <p>A half-toothed pinion (16 of 32 teeth, module 1.25&nbsp;mm) drives a 16-tooth rack to load the spring, then runs out of teeth and lets go. Sixteen teeth give 64&nbsp;mm of travel. With a 17&nbsp;mm nozzle, that allows a stroke ratio L/D of up to 3.8, just under the formation number of about 4, the point where a vortex ring reaches its maximum circulation.</p>
+   <p>I calculated that the pinion needed 1.19&nbsp;N·m, using a 0.72&nbsp;N/mm spring and inertias from Fusion 360, and aimed for about 3.6&nbsp;N·m to allow a safety factor of about 3 for friction. The budget motor gave 0.46&nbsp;N·m at 114&nbsp;rpm. To keep the frontal area and drag small, the motor sits parallel to the cylinder and turns the drive through a 15:1 worm and wheel, followed by a 25:12 spur pair, giving 3.31&nbsp;N·m at the pinion.</p>
+   <p>Because the gears are 3D printed, a new pinion costs almost nothing. Fewer teeth give a shorter stroke, and several separate groups of teeth give more pulses per revolution, so stroke ratio and pulse rate can be changed after the build. An Arduino Uno with an L293D driver controls the motor from a 12&nbsp;V supply.</p>
+   <div class="fig-row">
+    <figure><img src="img/vortex/geartrain.jpg" width="836" height="601" loading="lazy" alt="CAD of the geartrain: worm, wheel, spur gears, half pinion and rack on three shafts."><figcaption>The full geartrain: worm and wheel, spur pair, and the half pinion driving the rack.</figcaption></figure>
+    <figure><img src="img/vortex/load-cell-circuit.jpg" width="1600" height="612" loading="lazy" alt="Wiring diagram of an Arduino Uno, breadboard and HX711 board connected to a button load cell."><figcaption>The same Arduino later ran the load-cell circuit for testing.</figcaption></figure>
+   </div>
+
+   <h3>Housing</h3>
+   <p>The housing had to keep the motor dry underwater and give everything else a stiff base to mount on. It has two chambers, one for the motor and one where the motor shaft couples to the geartrain. Raised lips inside each chamber locate the covers, which are glued with silicone, accurately and help them seal. The geartrain shaft leaves the housing through an outer tube with bushings at each end. The gearbox is removable, and almost everything is screwed rather than glued, so I could change one part without reprinting the rest.</p>
+   <div class="fig-row">
+    <figure><img src="../Waterproofing%20the%20shaft.png" width="1947" height="977" loading="lazy" alt="Labelled cross-section showing the geartrain shaft running through an outer tube with a bushing at each end."><figcaption>Sealing the shaft with an outer tube and bushings.</figcaption></figure>
+    <figure><img src="../housing%20cad%20drawing.png" width="1221" height="858" loading="lazy" alt="Engineering drawing of the mechanism housing, motor housing and removable gearbox."><figcaption>My engineering drawing of the housing and removable gearbox.</figcaption></figure>
+   </div>
+   <div class="fig-row">
+    <figure><img src="img/vortex/initial-cad.jpg" width="1213" height="463" loading="lazy" alt="CAD render of the first complete design."><figcaption>First complete design in CAD…</figcaption></figure>
+    <figure><img src="img/vortex/initial-build.jpg" width="1600" height="484" loading="lazy" alt="Photo of the first built prototype in black 3D-printed plastic."><figcaption>…and as built. The only change was shaft collars to stop gears sliding off.</figcaption></figure>
+   </div>
+  </section>
+
+  <section class="chapter read" id="iteration">
+   <p class="kicker">03 · Build, break, fix</p>
+   <h2>Six problems, six fixes</h2>
+   <p>Testing the first build exposed a chain of problems. Each fix revealed the next one.</p>
+   <ol class="fixes">
+    <li><span class="problem">The spring was too strong. It stripped the printed 15-tooth wheel and seized the mechanism.</span><span class="fix">Changed to the weakest spring with the same dimensions: 0.385&nbsp;N/mm instead of 0.72.</span> <a class="textlink" href="https://www.youtube.com/watch?v=AIS3ozjpVOw" target="_blank" rel="noopener">Watch it seize</a></li>
+    <li><span class="problem">The wheel slowly walked sideways along its shaft until its teeth failed.</span><span class="fix">Designed clip-on 3D-printed spacers to hold it in place.</span></li>
+    <li><span class="problem">The printed worm gear had too much friction and started to melt after a few strokes. The 0.15&nbsp;mm layer lines meant its flanks were only smooth in the plane of printing.</span><span class="fix">Cut the pinion from 16 to 12 teeth to reduce the load, then replaced the printed pair with a 60:1 brass worm and wheel, the only low-friction option within the budget.</span></li>
+    <li><span class="problem">The brass wheel slipped on its shaft, because it was held only by a grub screw.</span><span class="fix">Trimmed a longer screw to sit in the existing keyway.</span> <a class="textlink" href="https://www.youtube.com/watch?v=DwU-Da52TIw" target="_blank" rel="noopener">Watch it slip</a></li>
+    <li><span class="problem">The piston released early, at random. The whole assembly flexed, so the rack lifted away from the pinion.</span><span class="fix">Redesigned the gearbox: a shorter distance from pinion shaft to piston, the shaft supported on both sides and a bottom tie for stiffness. The shaft cover gained a rib, shaped to print without supports.</span> <a class="textlink" href="https://www.youtube.com/watch?v=Lq41tvLoiZ0" target="_blank" rel="noopener">Watch the early release</a></li>
+    <li><span class="problem">After each release, the piston oscillated on the spring before settling.</span><span class="fix">Added a piston stopper that halts the piston just before the spring reaches its free length. This turned out to be the most important part of the design (see results).</span> <a class="textlink" href="https://www.youtube.com/watch?v=RFRU9tOoqOA" target="_blank" rel="noopener">Watch the oscillation</a></li>
+   </ol>
+   <div class="fig-row">
+    <figure><img src="img/vortex/damaged-wheel.jpg" width="1600" height="1283" loading="lazy" alt="Close-up of a black 3D-printed gear wheel with stripped, deformed teeth."><figcaption>Problem 1: the 15-tooth wheel after meeting the original spring.</figcaption></figure>
+    <figure><img src="img/vortex/layer-lines.jpg" width="1600" height="1078" loading="lazy" alt="Close-up of a printed worm and wheel showing visible layer lines on the worm."><figcaption>Problem 3: layer lines on the printed worm.</figcaption></figure>
+   </div>
+   <div class="fig-row">
+    <figure><img src="img/vortex/brass-worm.jpg" width="1600" height="1200" loading="lazy" alt="Brass worm and wheel installed in the 3D-printed gearbox."><figcaption>The brass worm and wheel that replaced the printed pair.</figcaption></figure>
+    <figure><img src="../old%20vs%20new%20gearbox%20design.png" width="1610" height="1218" loading="lazy" alt="Side-by-side CAD of the original and redesigned gearbox, labelled unsupported and supported shaft, split design and an access hole."><figcaption>Problem 5: (a) original gearbox with a cantilevered shaft, (b) the stiffer redesign.</figcaption></figure>
+   </div>
+   <figure><img src="img/vortex/final-design.jpg" width="1514" height="1209" loading="lazy" alt="Photos of the final assembled thruster from the side and from above."><figcaption>The final design with every fix installed: (a) side view, (b) top view.</figcaption></figure>
+   <div class="note"><b class="title">A trade-off I had to accept</b><p>The brass worm's 60:1 ratio put 13.25&nbsp;N·m on the pinion, at least 10&nbsp;N·m more than it needed, and cut the pinion speed from 15.8 to 4.12&nbsp;rpm. It made the thruster reliable, but it is also why it fires so slowly. This trade-off explains most of the results below.</p></div>
+  </section>
+
+  <section class="chapter read" id="testing">
+   <p class="kicker">04 · Test rig</p>
+   <h2>Building a way to measure 0.02&nbsp;N</h2>
+   <p>I measured thrust with a Honeywell FSS015 button load cell (0–15&nbsp;N, four strain gauges in a Wheatstone bridge) through an HX711 amplifier into the same Arduino, giving 153.6&nbsp;mV per newton. The thruster hangs vertically so that buoyancy acts along the sensor axis instead of bending the mount.</p>
+   <p>Three printed adapters connect it all: one bolts to the housing's three mounting holes, a slotted support holds the thruster without carrying any load, and a beam holds the load cell on a 45&nbsp;mm Bosch aluminium profile. All three have channels for the cables.</p>
+   <div class="fig-row narrow-first align-end">
+    <figure><img src="../Testing%20experimental%20setup.jpg" width="1453" height="2869" loading="lazy" alt="The thruster hanging vertically in a glass tank of water from an aluminium-profile frame."><figcaption>The rig in the tank.</figcaption></figure>
+    <figure><img src="img/vortex/test-rig-cad.jpg" width="1600" height="691" loading="lazy" alt="CAD of the test rig with labels for the housing adapter, housing adapter support and load cell beam."><figcaption>Rig CAD with the three adapters labelled.</figcaption></figure>
+   </div>
+   <p>Calibration showed that the first load-cell beam was not stiff enough: each time a 1&nbsp;kg mass was loaded, the reading crept higher, and pushing the rig sideways moved it. I redesigned the beam with its attachment points further apart, two more on the far side, and slots instead of holes for easier assembly. The readings then held steady. I calibrated with masses from 200&nbsp;g to 1.5&nbsp;kg, each checked on a laboratory scale.</p>
+   <div class="fig-row">
+    <figure><img src="img/vortex/calibration-before.jpg" width="1011" height="475" loading="lazy" alt="Serial plot of load-cell output with a 1 kg mass loaded and unloaded: the plateaus climb with each cycle."><figcaption>Before: with a 1&nbsp;kg mass loaded and unloaded, the reading drifts upwards each cycle.</figcaption></figure>
+    <figure><img src="img/vortex/calibration-after.jpg" width="1008" height="467" loading="lazy" alt="Serial plot after the beam redesign: identical square plateaus for each loading cycle."><figcaption>After the beam redesign: repeatable plateaus.</figcaption></figure>
+   </div>
+   <p>Three layers of tape gave a small, constant preload, so the thruster never had to close an air gap before its force reached the sensor. I subtracted this baseline in MATLAB afterwards.</p>
+  </section>
+
+  <section class="chapter read" id="results">
+   <p class="kicker">05 · Results</p>
+   <h2>The piston stopper doubled the thrust</h2>
+   <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/-UvRDM6OAGQ" title="Vortex-ring thruster running in the test tank" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+   <p>I tested three pinions (12 teeth; two sets of 6; three sets of 3), each with and without the piston stopper, to vary the stroke ratio and pulse rate.</p>
+   <figure><img src="img/vortex/pinions.jpg" width="1600" height="783" loading="lazy" alt="Three black 3D-printed pinions with 12 teeth, two groups of 6 teeth, and three groups of 3 teeth."><figcaption>The three pinions tested: 12 teeth, 2 × 6 teeth and 3 × 3 teeth.</figcaption></figure>
+   <div class="table-wrap">
+    <table>
+     <thead><tr><th>Pinion</th><th>Stopper</th><th>Stroke ratio L/D</th><th>Pulse rate</th><th>Peak force</th><th>Time-averaged force*</th></tr></thead>
+     <tbody>
+      <tr class="best"><td>12 teeth</td><td>Yes</td><td class="num">3.53</td><td class="num">0.085&nbsp;Hz</td><td class="num">1.24&nbsp;N</td><td class="num">0.022&nbsp;N</td></tr>
+      <tr><td>12 teeth</td><td>No</td><td class="num">4.59</td><td class="num">0.085&nbsp;Hz</td><td class="num">0.75&nbsp;N</td><td class="num">0.011&nbsp;N</td></tr>
+      <tr><td>2 × 6 teeth</td><td>Yes</td><td class="num">1.88</td><td class="num">0.17&nbsp;Hz</td><td class="num">0.93&nbsp;N</td><td class="num">0.013&nbsp;N</td></tr>
+      <tr><td>2 × 6 teeth</td><td>No</td><td class="num">2.12</td><td class="num">0.17&nbsp;Hz</td><td class="num">0.70&nbsp;N</td><td class="num">0.007&nbsp;N</td></tr>
+      <tr><td>3 × 3 teeth</td><td>Yes</td><td class="num">0.82</td><td class="num">0.258&nbsp;Hz</td><td class="num">0.20&nbsp;N</td><td class="num">0.003&nbsp;N</td></tr>
+      <tr><td>3 × 3 teeth</td><td>No</td><td class="num">1.18</td><td class="num">0.258&nbsp;Hz</td><td class="num">0.16&nbsp;N</td><td class="num">0.003&nbsp;N</td></tr>
+     </tbody>
+    </table>
+   </div>
+   <p style="font-size:15px;color:var(--muted)">*After subtracting the baseline preload.</p>
+   <div class="fig-row">
+    <figure><img src="img/vortex/force-12t-stopper.jpg" width="700" height="525" loading="lazy" alt="Force against time for the 12-tooth pinion with the stopper: sharp peaks around 1 N every 11.7 seconds."><figcaption>12-tooth pinion with the stopper: peaks around 1&nbsp;N.</figcaption></figure>
+    <figure><img src="img/vortex/force-12t-no-stopper.jpg" width="700" height="525" loading="lazy" alt="Force against time for the 12-tooth pinion without the stopper: lower peaks around 0.7 N."><figcaption>The same pinion without it: lower peaks, and a negative dip as the piston bounces back.</figcaption></figure>
+   </div>
+   <p>The biggest effect came from the stopper. With it, the piston stops dead and the jet rolls up into a clean vortex ring. Without it, slow-motion footage shows the piston already moving backwards as the water leaves the nozzle. The shear layer separates without rolling up, and the result is a straight, cylindrical jet with no ring.</p>
+   <p>Removing the stopper halved the time-averaged thrust with the 12-tooth pinion (−50%) and nearly halved it with the 6-tooth pinion (−47.8%). With the 3-tooth pinion, whose stroke changes by only 7&nbsp;mm, it made no difference. In this device, vortex-ring formation supplied about half of the thrust, which agrees with published work showing that ring overpressure can account for up to half the impulse of a pulsed jet.</p>
+   <figure><img src="../Vortex%20ring%2012PS.png" width="877" height="267" loading="lazy" alt="Blue dye forming a vortex ring ahead of the thruster nozzle underwater."><figcaption>A vortex ring from the 12-tooth pinion with the stopper, made visible with dye.</figcaption></figure>
+   <figure><img src="img/vortex/slow-motion-comparison.jpg" width="1600" height="586" loading="lazy" alt="Two slow-motion frames comparing the outflow with the stopper (a rolled-up ring) and without it (a straight jet)."><figcaption>Slow motion of a stroke (a) with the stopper and (b) without it.</figcaption></figure>
+   <p>The force traces also show a second, smaller peak after each impulse. When the stopper halts the piston, the one-way valve snaps open and water rushes through the cylinder: net flow through the device, as in a salp, adding a little extra thrust. <a class="textlink" href="https://www.youtube.com/watch?v=Q_oKDFMqUmE" target="_blank" rel="noopener">Watch the valve open</a>.</p>
+   <p>The 12-tooth stroke measured 60&nbsp;mm, not the 43&nbsp;mm the tooth count implies, because the pinion lets go closer to 135° than 90° and the stopper flexes on impact. Both effects vary a little from stroke to stroke, which explains most of the spread between peaks (standard deviation 0.123&nbsp;N). A slug-model estimate puts the circulation of the 12-tooth rings at about 0.18&nbsp;m²/s, against 0.05&nbsp;m²/s for the 6-tooth pinion, consistent with its stroke ratio being closer to the optimum.</p>
+  </section>
+
+  <section class="chapter read" id="vehicle">
+   <p class="kicker">06 · In a vehicle</p>
+   <h2>What it would take to swim</h2>
+   <p>To put the numbers in context, I sketched an autonomous underwater vehicle around the thruster and estimated its top speed: the speed at which drag on a streamlined body equals the measured thrust. With the thruster as built, that is 0.112&nbsp;m/s. With the original 15:1 printed worm gear, which would have fired four times as often, it would be 0.225&nbsp;m/s. Published designs reach 0.08–0.56&nbsp;m/s.</p>
+   <div class="fig-row narrow-first">
+    <figure><img src="img/vortex/auv-concept.jpg" width="1495" height="1154" loading="lazy" alt="Cross-section of a proposed teardrop-shaped vehicle with battery, computing unit, sensor array and the thruster along its base."><figcaption>Proposed vehicle layout.</figcaption></figure>
+    <figure><img src="img/vortex/velocity-plot.jpg" width="700" height="525" loading="lazy" alt="Plot of thrust lines against a rising drag curve; the intersections give top speed."><figcaption>Top speed is where the drag curve crosses each thrust line.</figcaption></figure>
+   </div>
+   <p>The efficiency was very low, at 0.034%, and the cause is mechanical, not fluid-dynamic: the vortex rings themselves were close to optimal. The losses came from a motor run below its rated point (around 60% efficient), a 60:1 brass worm gear (around 60%), printed gears, shafts running without bearings, and friction between piston and cylinder. The powertrain ended up with a safety factor of 11.1 where about 3 was planned. In principle, the same thruster could fire about eleven times as often.</p>
+   <figure class="figure-limit"><img src="img/vortex/performance-plot.jpg" width="700" height="525" loading="lazy" alt="Scatter plot of maximum velocity against efficiency for this design and four published designs."><figcaption>Speed against efficiency for this design and four published designs.</figcaption></figure>
+  </section>
+
+  <section class="chapter read" id="lessons">
+   <p class="kicker">07 · What I learned</p>
+   <h2>Lessons and next steps</h2>
+   <ul class="points">
+    <li><b>Test early, because the important part may not be in the plan.</b> The piston stopper began as a fix for an annoying oscillation and ended up doubling the thrust.</li>
+    <li><b>Stiffness matters as much as strength.</b> Both the gearbox and the load-cell beam failed by flexing, not by breaking.</li>
+    <li><b>Design for the process you have.</b> Printed worm gears fail on friction because layer lines run across the sliding surface. Knowing why let me choose the right replacement.</li>
+    <li><b>Next:</b> redesign the motor and gear train for efficiency, since the fluid dynamics were already close to optimal, and redirect the part of the outflow that escapes up and down from the nozzle.</li>
+   </ul>
+   <ul class="tags"><li>Fusion 360</li><li>Gear design</li><li>FDM 3D printing</li><li>Arduino</li><li>Load cells</li><li>MATLAB</li><li>Fluid dynamics</li><li>Test rig design</li></ul>
+  </section>
+
+  <nav class="next read" aria-label="Next project">
+   <a class="next-link" href="composites-shear-optimisation.html"><span class="label">Next project</span><span class="title">Machine-learning-optimised 3D-printed composites →</span></a>
+   <a class="btn" href="../index.html#work">All projects</a>
+  </nav>
+ </div>
+</main>
+
+<footer class="contact" id="contact">
+ <div class="wrap">
+  <h2>Let’s talk.</h2>
+  <a href="mailto:mario.cristobal.pascual@gmail.com">mario.cristobal.pascual@gmail.com</a>
+  <a href="https://www.linkedin.com/in/mario-cristobal-pascual/">linkedin.com/in/mario-cristobal-pascual/</a>
+  <small>Based in London. © 2026 Mario Cristobal-Pascual</small>
+ </div>
+</footer>
+<script src="project.js"></script>
+</body>
+</html>
